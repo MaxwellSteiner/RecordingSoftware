@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("RecordingSoftware")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+42b7073c3febe7472ec981b9460cc5bb07d60617")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5abc1143423341dd102bed817642e6aa1dbec725")]
 [assembly: System.Reflection.AssemblyProductAttribute("RecordingSoftware")]
 [assembly: System.Reflection.AssemblyTitleAttribute("RecordingSoftware")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

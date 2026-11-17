@@ -1,10 +1,109 @@
 using System;
+using System.Diagnostics;
+using System.Net;
 using NAudio.Wave;
 
 namespace Recorder{
     class Program{
         static void Main(string[] args){
-            Console.WriteLine("Name Your Song:");
+            Console.WriteLine("Welcome to Terminal Looper \nby Max \"Superfry\" Steiner & Owne \"The Frazz\" Van Brunt! \nType h for help");
+            while (true)
+            {
+                //General Console Input
+                string tImp = Console.ReadLine();
+                //Splits by word, so we can have input like >"r wav", use r method with wav as instruction
+                string[] splitImp = tImp.ToLower().Split(' ');
+                //help
+                if (splitImp[0] == "h")
+                {
+                    //are they asking for a specific function?
+                    if (splitImp.Length > 1)
+                    {
+                        helpDesk(splitImp[1]);
+                        continue;
+                    }
+                    //general help
+                    helpDesk();
+                    continue;
+                }
+                //recording
+                if (splitImp[0] == "r")
+                {
+                    try
+                    {
+                        switch(splitImp[1]) 
+                        {
+                        case "wav":
+                            recordToWav();
+                            continue;
+                        case "mp3":
+                            //I don't have that implemented yet.
+                            //But it's the thought that counts!
+                            continue;
+                        default:
+                            //Feel free to add more file types if you think you're up for it!
+                            Console.WriteLine("Please enter a valid file type \n(wav, mp3)");
+                            continue;
+                        }
+                    }
+                    catch(Exception e)
+                    {
+                        //Out of bounds exception on splitImp[1] if they only press r
+                        Console.WriteLine("Please specify the type of file you are recording to!");  
+                    }
+                    
+                }
+                //looping
+                if (splitImp[0] == "l")
+                {
+                    //NOT YET PUT TOGETHER
+                }
+
+
+            }
+        }
+        //General page for them to get started
+        static void helpDesk()
+        {
+            Console.WriteLine("~~~Terminal Looper~~~\n");
+            Console.WriteLine("Terminal Looper is first and foremost a music creation tool, and to that end we have several baked in tools for you to try out");
+            Console.WriteLine("If you'd like to learn more about a given tool call help again but pass through the key to the function you want to know about!\n");
+            Console.WriteLine("Common functions:");
+            Console.WriteLine("Help\n>h [function]");
+            Console.WriteLine("Record\n>r [file type]");
+            Console.WriteLine("Start Live Looping Session\n>l");
+        }
+        //Overload for if they have specific question about function
+        static void helpDesk(string task)
+        {
+            switch (task)
+            {
+                case "h":
+                    Console.WriteLine("h [function]");
+                    Console.WriteLine("The help function is a good way to get started with Terminal Looper. When called with no inputs it will give you a list of all possible commands.");
+                    Console.WriteLine("When called with an input it will tell you what that function does and how it is used.");
+                    break;
+                case "r":
+                    Console.WriteLine("r [file type]");
+                    //MAKE SURE TO UPDATE THIS IF YOU ADD MORE
+                    Console.WriteLine("Currently Accepted File Types: MP3, WAV");
+                    Console.WriteLine("This is the simple audio recording function. Pass through a file type and if will save the recording as that type of file.");
+                    Console.WriteLine("Currently the recording function will use the default microphone as defined in user settings on your computer.");
+                    break;
+                case "l":
+                    Console.WriteLine("l");
+                    //Fill out with more info when we make it
+                    Console.WriteLine("This is the live looping command and will start a live looping session.");
+                    break;
+                default:
+                    Console.WriteLine("Unrecognized function");
+                    break;
+
+            }
+        }
+        static void recordToWav()
+        {
+            Console.WriteLine("Name Your Recording:");
             string filename = Console.ReadLine();
 
             //Specifically for WAV files which I think only work on windows, but this should be how others work?
