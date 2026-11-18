@@ -133,5 +133,35 @@ namespace Recorder{
             }
             Console.WriteLine("Audio Recorded and saved as "+filename);
         }
+        //The idea is that we run this is a thread in the looper so we can pass through a predefined filepath
+        //We would play all at once and since we're always reading for same line they all pause at once
+        static void playBack(string filePath)
+        {
+            if (string.IsNullOrEmpty(filePath))
+            {
+                Console.WriteLine("No file name?");
+                return;
+            }
+            try
+            {
+                using(var audioFile = new AudioFileReader(filePath))
+                {
+                    using(var outputDevice=new WaveOutEvent())
+                    {
+                        outputDevice.Init(audioFile);
+                        outputDevice.Play();
+                        Console.WriteLine("Press any key to end");
+                        Console.ReadKey(); //maybe we can always be reading for a pause key?
+                        outputDevice.Stop();
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine("error "+e.Message);
+            }
+        }
+
+
     }
 }
