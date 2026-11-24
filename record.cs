@@ -1,6 +1,7 @@
 using System;
 using System.Diagnostics;
 using System.Net;
+using NAudio.Midi;
 using NAudio.Wave;
 
 namespace Recorder{
@@ -34,11 +35,10 @@ namespace Recorder{
                         switch(splitImp[1]) 
                         {
                         case "wav":
-                            recordToWav();
+                            recordSimple(0);
                             continue;
                         case "mp3":
-                            //I don't have that implemented yet.
-                            //But it's the thought that counts!
+                            recordSimple(1);
                             continue;
                         default:
                             //Feel free to add more file types if you think you're up for it!
@@ -56,10 +56,29 @@ namespace Recorder{
                 //looping
                 if (splitImp[0] == "l")
                 {
-                    //NOT YET PUT TOGETHER
+                    try
+                    {
+                        //NOT YET PUT TOGETHER
+                    switch(splitImp[1]) 
+                        {
+                        case "b":
+                            //loops when they press a button, more like a guitar pedal
+                            continue;
+                        case "t":
+                            //loops after x seconds, more like a korg
+                            continue;
+                        default:
+                            //Maybe we should just choose to default to b
+                            Console.WriteLine("Please specify if you want to loop off a button press (b) or after a set time (t)");
+                            continue;
+                        }
+                    }
+                    catch(Exception e)
+                    {
+                        //Out of bounds exception on splitImp[1] if they only press r
+                        Console.WriteLine("Please specify the type of file you are recording to!");  
+                    }
                 }
-
-
             }
         }
         //General page for them to get started
@@ -91,9 +110,11 @@ namespace Recorder{
                     Console.WriteLine("Currently the recording function will use the default microphone as defined in user settings on your computer.");
                     break;
                 case "l":
-                    Console.WriteLine("l");
+                    Console.WriteLine("l [type]");
                     //Fill out with more info when we make it
                     Console.WriteLine("This is the live looping command and will start a live looping session.");
+                    Console.WriteLine("For the type of session you want to start, you can either loop by a set time: t");
+                    Console.WriteLine("Or you can loop via a button press: b");
                     break;
                 default:
                     Console.WriteLine("Unrecognized function");
@@ -101,14 +122,26 @@ namespace Recorder{
 
             }
         }
-        static void recordToWav()
+        static void recordSimple(int recType)
         {
             Console.WriteLine("Name Your Recording:");
             string filename = Console.ReadLine();
 
             //Specifically for WAV files which I think only work on windows, but this should be how others work?
             //I'd like it if we could implement a start like this and one where you say how long instead of just till button press
-            filename+=".wav";
+            switch(recType) 
+            {
+                case 0:
+                    filename+=".wav";
+                    break;
+                case 1:
+                    filename+=".mp3";
+                    break;
+                default:
+                    //Feel free to add more file types if you think you're up for it!
+                    Console.WriteLine("Please specify if you want to loop off a button press (b) or after a set time (t)");
+                break;
+            }
             Console.WriteLine("Press any key to start");
             Console.ReadKey();
             var waveFormat = new WaveFormat(44100, 1);
