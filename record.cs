@@ -42,14 +42,15 @@ namespace Recorder{
                             continue;
                         default:
                             //Feel free to add more file types if you think you're up for it!
-                            Console.WriteLine("Please enter a valid file type \n(wav, mp3)");
+                            recordSimple(0);
                             continue;
                         }
                     }
                     catch(Exception e)
                     {
                         //Out of bounds exception on splitImp[1] if they only press r
-                        Console.WriteLine("Please specify the type of file you are recording to!");  
+                        //I've decided I don't even care, you're getting a wav file if you made it this far
+                        recordSimple(0);  
                     }
                     
                 }
@@ -76,7 +77,7 @@ namespace Recorder{
                     catch(Exception e)
                     {
                         //Out of bounds exception on splitImp[1] if they only press r
-                        Console.WriteLine("Please specify the type of file you are recording to!");  
+                        Console.WriteLine("Please specify the type of loop you want to do!");  
                     }
                 }
             }
@@ -138,8 +139,7 @@ namespace Recorder{
                     filename+=".mp3";
                     break;
                 default:
-                    //Feel free to add more file types if you think you're up for it!
-                    Console.WriteLine("Please specify if you want to loop off a button press (b) or after a set time (t)");
+                    filename+=".wav";
                 break;
             }
             Console.WriteLine("Press any key to start");
