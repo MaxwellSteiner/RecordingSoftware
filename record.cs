@@ -1,8 +1,10 @@
 using System;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Net;
 using NAudio.Midi;
 using NAudio.Wave;
+using NAudio.Wave.SampleProviders;
 
 namespace Recorder{
     class Program{
@@ -70,7 +72,7 @@ namespace Recorder{
                             continue;
                         default:
                             //Maybe we should just choose to default to b
-                            Console.WriteLine("Please specify if you want to loop off a button press (b) or after a set time (t)");
+                            loopStation();
                             continue;
                         }
                     }
@@ -166,26 +168,83 @@ namespace Recorder{
             }
             Console.WriteLine("Audio Recorded and saved as "+filename);
         }
-        //The idea is that we run this is a thread in the looper so we can pass through a predefined filepath
-        //We would play all at once and since we're always reading for same line they all pause at once
-        static void playBack(string filePath)
+        //This should be built in but it isn't oml
+        //Just pretend this is a thing you can call normally and don't ask me what's going on
+        public class LoopStream : WaveStream
         {
-            if (string.IsNullOrEmpty(filePath))
+            private readonly WaveStream sourceStream;
+
+            public LoopStream(WaveStream sourceStream)
             {
-                Console.WriteLine("No file name?");
-                return;
+                this.sourceStream = sourceStream;
             }
+
+            public override WaveFormat WaveFormat => sourceStream.WaveFormat;
+
+            public override long Length => long.MaxValue;
+
+           public override long Position
+            {
+            get => sourceStream.Position;
+            set => sourceStream.Position = value;
+            }
+
+            public override int Read(byte[] buffer, int offset, int count)
+            {
+                int totalBytesRead = 0;
+
+               while (totalBytesRead < count)
+                {
+                    int bytesRead = sourceStream.Read(
+                        buffer,
+                        offset + totalBytesRead,
+                        count - totalBytesRead
+                    );
+
+                    if (bytesRead == 0)
+                    {
+                        sourceStream.Position = 0;
+                    }
+                    else
+                    {
+                        totalBytesRead += bytesRead;
+                    }
+                }
+
+                return totalBytesRead;
+            }
+
+            protected override void Dispose(bool disposing)
+            {
+                if (disposing)
+                    sourceStream.Dispose();
+
+                base.Dispose(disposing);
+            }
+        }
+        //Looping playback for looping purposes
+        //you can hear... and then hear again!
+        static void playBack(object? filePath)
+        {
+            string fixedPath = (string)filePath;
             try
             {
-                using(var audioFile = new AudioFileReader(filePath))
+                var audioFile = new AudioFileReader(fixedPath);
+                var loopStream = new LoopStream(audioFile);
+                var outputDevice = new WaveOutEvent();
+
+                outputDevice.Init(loopStream);
+                outputDevice.Play();
+                bool notThisWay = true;
+                while (notThisWay)
                 {
-                    using(var outputDevice=new WaveOutEvent())
+                    //You can stop by pressing q
+                    //probably some other stuff too but whatever
+                    string weDone = Console.ReadLine();
+                    if(weDone == "q")
                     {
-                        outputDevice.Init(audioFile);
-                        outputDevice.Play();
-                        Console.WriteLine("Press any key to end");
-                        Console.ReadKey(); //maybe we can always be reading for a pause key?
                         outputDevice.Stop();
+                        notThisWay=false;
                     }
                 }
             }
@@ -194,7 +253,77 @@ namespace Recorder{
                 Console.WriteLine("error "+e.Message);
             }
         }
+        static async Task loopStation()
+        {
+            long timeWeLive; //I was having scope issues, this is how long subsequent loops are
+            Console.WriteLine("Name Your Recording:");
+            string filename = Console.ReadLine();
+            filename+=".wav";
 
+            var waveFormat = new WaveFormat(44100, 1);
+            using (var waveFile = new WaveFileWriter(filename, waveFormat))
+            {
+                using (var waveIn = new WaveInEvent())
+                {
+                    waveIn.WaveFormat = waveFormat;
 
+                    waveIn.DataAvailable+=(s,e) =>
+                    {
+                        waveFile.Write(e.Buffer,0,e.BytesRecorded);
+                    };
+                    Console.WriteLine("Press any key to start");
+                    Console.ReadKey();
+                    waveIn.StartRecording();
+                    Stopwatch stopwatch = Stopwatch.StartNew(); //Set so that a loop will never be longer
+                    Console.WriteLine("Recording started, press any key to set loop");
+                    Console.ReadKey();
+                    stopwatch.Stop();
+                    waveIn.StopRecording();
+                    timeWeLive = stopwatch.ElapsedMilliseconds; //again, scope issues
+                    Console.WriteLine("Loop Initialized");
+                }
+            }
+            Thread playa = new Thread(playBack);
+            bool loopTheWorld=true;
+            string filenameTwo="tempfella.wav";
+            while (loopTheWorld)
+            {
+                playa.Start(filename); //No way this works in the loop, lmao
+                Console.WriteLine("Press any key to start another loop, q to quit.");
+                string loopInnerGuy = Console.ReadLine();
+                if (loopInnerGuy == "q")
+                {
+                    loopTheWorld=false; //give me somethin' to break...
+                }
+                else
+                {
+                    using (var waveFile = new WaveFileWriter(filenameTwo, waveFormat))
+                    {
+                        using (var waveIn = new WaveInEvent())
+                        {
+                            waveIn.WaveFormat = waveFormat;
+
+                            waveIn.DataAvailable+=(s,e) =>
+                            {
+                                waveFile.Write(e.Buffer,0,e.BytesRecorded);
+                            };
+                            Console.WriteLine("Press any key to start");
+                            Console.ReadKey();
+                            waveIn.StartRecording();
+                            await Task.Delay((int)timeWeLive); //instead of key press it's how long the song is
+                            waveIn.StopRecording();
+                        }
+                    }
+                    //mixing them together
+                    //might be loud, I didn't tune them down, but what ever y'know
+                    using(var reader1 = new AudioFileReader(filename))
+                    using(var reader2 = new AudioFileReader(filenameTwo))
+                    {
+                        var mixer = new MixingSampleProvider(new[] { reader1, reader2 });
+                        WaveFileWriter.CreateWaveFile16(filename, mixer);
+                    }
+                }
+            }
+        }
     }
 }
