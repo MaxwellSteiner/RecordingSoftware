@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MyMauiApp.MainPage">
+    <ContentPage.MenuBarItems>
+        <MenuBarItem Text = "File">
+            <MenuFlyoutItem Text = "New" />
+            <MenuFlyoutItem Text = "Save" />
+            <MenuFlyoutItem Text = "Save As" />
+        </MenuBarItem> 
+
+        <MenuBarItem Text = "Edit">
+            <MenuFlyoutItem Text = "Config - Standard" />
+            <MenuFlyoutItem Text = "Config - Looping" />
+        </MenuBarItem> 
+
+        <MenuBarItem Text = "Mode">
+            <MenuFlyoutItem Text = "Standard" />
+            <MenuFlyoutItem Text = "Looping" />
+        </MenuBarItem> 
+
+        <MenuBarItem Text = "Effects">
+        </MenuBarItem> 
+
+        <MenuBarItem Text = "Help">
+            <MenuFlyoutSubItem Text = "Tutorials">
+                <MenuFlyoutItem Text = "Your First Recording" />
+                <MenuFlyoutItem Text = "Looping 101" />
+                <MenuFlyoutItem Text = "Effects 101" />
+            </MenuFlyoutSubItem>
+        </MenuBarItem> 
+
+    </ContentPage.MenuBarItems>
+        
+
+
+
+</ContentPage>
