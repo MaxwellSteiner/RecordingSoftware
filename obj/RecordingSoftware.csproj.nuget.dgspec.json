@@ -1,25 +1,26 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Wolfy\\OneDrive\\Documents\\GitHub\\ratFeeder\\RecordingSoftware\\RecordingSoftware.csproj": {}
+    "C:\\Users\\ovanb\\OneDrive\\Documents\\GitHub\\RecordingSoftware\\RecordingSoftware.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Wolfy\\OneDrive\\Documents\\GitHub\\ratFeeder\\RecordingSoftware\\RecordingSoftware.csproj": {
+    "C:\\Users\\ovanb\\OneDrive\\Documents\\GitHub\\RecordingSoftware\\RecordingSoftware.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Wolfy\\OneDrive\\Documents\\GitHub\\ratFeeder\\RecordingSoftware\\RecordingSoftware.csproj",
+        "projectUniqueName": "C:\\Users\\ovanb\\OneDrive\\Documents\\GitHub\\RecordingSoftware\\RecordingSoftware.csproj",
         "projectName": "RecordingSoftware",
-        "projectPath": "C:\\Users\\Wolfy\\OneDrive\\Documents\\GitHub\\ratFeeder\\RecordingSoftware\\RecordingSoftware.csproj",
-        "packagesPath": "C:\\Users\\Wolfy\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Wolfy\\OneDrive\\Documents\\GitHub\\ratFeeder\\RecordingSoftware\\obj\\",
+        "projectPath": "C:\\Users\\ovanb\\OneDrive\\Documents\\GitHub\\RecordingSoftware\\RecordingSoftware.csproj",
+        "packagesPath": "C:\\Users\\ovanb\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\ovanb\\OneDrive\\Documents\\GitHub\\RecordingSoftware\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\Wolfy\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\ovanb\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
         ],
         "sources": {
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -67,7 +68,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.403/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.404/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",

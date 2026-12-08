@@ -1,15 +1,15 @@
 {
   "version": 2,
-  "dgSpecHash": "GdfdtFrKBTE=",
+  "dgSpecHash": "7cYKmJuRa78=",
   "success": true,
-  "projectFilePath": "C:\\Users\\Wolfy\\OneDrive\\Documents\\GitHub\\ratFeeder\\RecordingSoftware\\RecordingSoftware.csproj",
+  "projectFilePath": "C:\\Users\\ovanb\\OneDrive\\Documents\\GitHub\\RecordingSoftware\\RecordingSoftware.csproj",
   "expectedPackageFiles": [
-    "C:\\Users\\Wolfy\\.nuget\\packages\\naudio\\3.3.0\\naudio.3.3.0.nupkg.sha512",
-    "C:\\Users\\Wolfy\\.nuget\\packages\\naudio.core\\3.3.0\\naudio.core.3.3.0.nupkg.sha512",
-    "C:\\Users\\Wolfy\\.nuget\\packages\\naudio.midi\\3.3.0\\naudio.midi.3.3.0.nupkg.sha512",
-    "C:\\Users\\Wolfy\\.nuget\\packages\\naudio.wasapi\\3.3.0\\naudio.wasapi.3.3.0.nupkg.sha512",
-    "C:\\Users\\Wolfy\\.nuget\\packages\\naudio.winmm\\3.3.0\\naudio.winmm.3.3.0.nupkg.sha512",
-    "C:\\Users\\Wolfy\\.nuget\\packages\\system.numerics.tensors\\9.0.0\\system.numerics.tensors.9.0.0.nupkg.sha512"
+    "C:\\Users\\ovanb\\.nuget\\packages\\naudio\\3.3.0\\naudio.3.3.0.nupkg.sha512",
+    "C:\\Users\\ovanb\\.nuget\\packages\\naudio.core\\3.3.0\\naudio.core.3.3.0.nupkg.sha512",
+    "C:\\Users\\ovanb\\.nuget\\packages\\naudio.midi\\3.3.0\\naudio.midi.3.3.0.nupkg.sha512",
+    "C:\\Users\\ovanb\\.nuget\\packages\\naudio.wasapi\\3.3.0\\naudio.wasapi.3.3.0.nupkg.sha512",
+    "C:\\Users\\ovanb\\.nuget\\packages\\naudio.winmm\\3.3.0\\naudio.winmm.3.3.0.nupkg.sha512",
+    "C:\\Users\\ovanb\\.nuget\\packages\\system.numerics.tensors\\9.0.0\\system.numerics.tensors.9.0.0.nupkg.sha512"
   ],
   "logs": []
 }
