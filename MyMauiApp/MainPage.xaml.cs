@@ -1,25 +1,65 @@
-﻿using System.Collections.ObjectModel;
-
+﻿using Microsoft.Maui.Controls;
+using Microsoft.Maui.Graphics;
 namespace MyMauiApp;
 
 public partial class MainPage : ContentPage
 {
-	public ObservableCollection<InputManager> Inputs { get; } = new();
+
 	public MainPage()
 	{
 		InitializeComponent();
-		BindingContext = this;
 	}
 
-	// private void OnCounterClicked(object? sender, EventArgs e)
-	// {
-	// 	count++;
-//https://msdn.microsoft.com/query/roslyn.query?appId%3Droslyn%26k%3Dk%28CS0103%29
-	// 	if (count == 1)
-	// 		CounterBtn.Text = $"Clicked {count} time";
-	// 	else
-	// 		CounterBtn.Text = $"Clicked {count} times";
+	private void OnAddInputClicked(object? sender, EventArgs e)
+	{
+		var card = CreateTrackCard($"Input {TracksLayout.Children.Count}");
 
-	// 	SemanticScreenReader.Announce(CounterBtn.Text);
-	// }
+		TracksLayout.Children.Insert(TracksLayout.Children.Count - 1, card);
+	}
+
+	private Border CreateTrackCard(string name)
+	{
+		var label = new Label
+        {
+          Text = name,
+          TextColor = Colors.White,
+          HorizontalOptions = LayoutOptions.Center,  
+        };
+        
+        var settingsButton = new Button
+        {
+            Text = "Settings",
+            BackgroundColor = Color.FromArgb("#497c80"),
+        };
+
+        var slider = new Slider
+        {
+            Minimum = 0,
+            Maximum = 100,
+            Value = 50,
+        };
+
+        var layout = new VerticalStackLayout
+        {
+            Children =
+            {
+                label,
+                settingsButton,
+                slider
+            }
+        };
+
+        var border = new Border
+        {
+            WidthRequest = 150,
+            HeightRequest = 220,
+            BackgroundColor = Color.FromArgb("#294345"),
+            Stroke = Color.FromArgb("#444444"),
+            StrokeThickness = 1,
+            Padding = 10,
+            Margin = 5,
+            Content = layout
+        };
+        return border;
+	}
 }
