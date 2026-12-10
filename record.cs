@@ -168,8 +168,7 @@ namespace Recorder{
             }
             Console.WriteLine("Audio Recorded and saved as "+filename);
         }
-        //This should be built in but it isn't oml
-        //Just pretend this is a thing you can call normally and don't ask me what's going on
+        //Handles audio looping over and over again
         public class LoopStream : WaveStream
         {
             private readonly WaveStream sourceStream;
@@ -224,6 +223,7 @@ namespace Recorder{
         }
         //Looping playback for looping purposes
         //you can hear... and then hear again!
+        static bool doneWithThis;
         static void playBack(object? filePath)
         {
             string fixedPath = (string)filePath;
@@ -235,18 +235,14 @@ namespace Recorder{
 
                 outputDevice.Init(loopStream);
                 outputDevice.Play();
-                bool notThisWay = true;
-                while (notThisWay)
+                doneWithThis=true;
+                while (!doneWithThis)
                 {
-                    //You can stop by pressing q
-                    //probably some other stuff too but whatever
-                    string weDone = Console.ReadLine();
-                    if(weDone == "q")
-                    {
-                        outputDevice.Stop();
-                        notThisWay=false;
-                    }
+                    //we need to find a better way to do nothing
+                    //URGENT
+                    //Like, this is bad, dude
                 }
+                outputDevice.Stop();
             }
             catch (Exception e)
             {
@@ -259,9 +255,9 @@ namespace Recorder{
             Console.WriteLine("Name Your Recording:");
             string filename = Console.ReadLine();
             filename+=".wav";
-
+            string filenameOne="tempfellaOne.wav";
             var waveFormat = new WaveFormat(44100, 1);
-            using (var waveFile = new WaveFileWriter(filename, waveFormat))
+            using (var waveFile = new WaveFileWriter(filenameOne, waveFormat))
             {
                 using (var waveIn = new WaveInEvent())
                 {
@@ -283,12 +279,17 @@ namespace Recorder{
                     Console.WriteLine("Loop Initialized");
                 }
             }
-            Thread playa = new Thread(playBack);
             bool loopTheWorld=true;
             string filenameTwo="tempfella.wav";
             while (loopTheWorld)
             {
-                playa.Start(filename); //No way this works in the loop, lmao
+                using(var reader1 = new AudioFileReader(filenameOne))
+                {
+                    var mixer = new MixingSampleProvider(new[] { reader1 });
+                    WaveFileWriter.CreateWaveFile16(filename, mixer);
+                }
+                Thread playa = new Thread(playBack);
+                playa.Start(filename); //This doesn't work
                 Console.WriteLine("Press any key to start another loop, q to quit.");
                 string loopInnerGuy = Console.ReadLine();
                 if (loopInnerGuy == "q")
@@ -314,9 +315,10 @@ namespace Recorder{
                             waveIn.StopRecording();
                         }
                     }
+                    doneWithThis = true;
                     //mixing them together
-                    //might be loud, I didn't tune them down, but what ever y'know
-                    using(var reader1 = new AudioFileReader(filename))
+                    //might be loud
+                    using(var reader1 = new AudioFileReader(filenameOne))
                     using(var reader2 = new AudioFileReader(filenameTwo))
                     {
                         var mixer = new MixingSampleProvider(new[] { reader1, reader2 });
