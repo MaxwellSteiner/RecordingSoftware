@@ -1,133 +1,305 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="MyMauiApp.MainPage"
-             BackgroundColor="#1c1c1c">
-    <ContentPage.MenuBarItems> <!-- Menu bar here -->
-        <MenuBarItem Text = "File">
-            <MenuFlyoutItem Text = "New" />
-            <MenuFlyoutItem Text = "Save" />
-            <MenuFlyoutItem Text = "Save As" />
-        </MenuBarItem> 
+<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MyMauiApp.MainPage"
+    BackgroundColor="#1c1c1c">
 
-        <MenuBarItem Text = "Edit">
-            <MenuFlyoutItem Text = "Config - Standard" />
-            <MenuFlyoutItem Text = "Config - Looping" />
-        </MenuBarItem> 
+    <Grid>
 
-        <MenuBarItem Text = "Mode">
-            <MenuFlyoutItem Text = "Standard" />
-            <MenuFlyoutItem Text = "Looping" />
-        </MenuBarItem> 
 
-        <MenuBarItem Text = "Effects">
-        </MenuBarItem> 
+        <Grid RowDefinitions="32,45,*">
 
-        <MenuBarItem Text = "Help">
-            <MenuFlyoutSubItem Text = "Tutorials">
-                <MenuFlyoutItem Text = "Your First Recording" />
-                <MenuFlyoutItem Text = "Looping 101" />
-                <MenuFlyoutItem Text = "Effects 101" />
-            </MenuFlyoutSubItem>
-        </MenuBarItem> 
+            <!-- Top bar here -->
+            <Grid 
+                Grid.Row="0"
+                HeightRequest="32"
+                BackgroundColor="#252526"
+                ColumnDefinitions="Auto,Auto,Auto,Auto">
 
-    </ContentPage.MenuBarItems>
-        
-        <!-- This grid will hold both the waveform and the input managment -->
-    <Grid Padding = "15" 
-        RowDefinitions = "250, *">
-        <!-- Waveform  -->
-        <Border Grid.Row = "0"
-            Stroke ="#444444"
-            StrokeThickness = "1"
-            BackgroundColor = "#4FC3F7">
+                <HorizontalStackLayout
+                    Spacing="20"
+                    Padding="15,0"
+                    VerticalOptions="Center">
 
-            <Label Text="Waveform goes here!"
-                FontSize="24"
-                HorizontalOptions="Center"
-                VerticalOptions="Center"/>
-        </Border>
+                    <Label
+                        Text="File"
+                        TextColor="White"
+                        FontSize="14">
 
-        <!-- Input manager -->
-        
-            <!-- this whole collection view is for the added inputs -->
-            <HorizontalStackLayout
-                x:Name="TracksLayout"
-                Grid.Row="1"
-                Spacing="10"
-                Padding="10"
-                VerticalOptions="Start">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnFileTapped"/>
+                        </Label.GestureRecognizers>
+                    </Label>
 
-                <!-- <CollectionView.ItemsLayout>
-                    <LinearItemsLayout Orientation="Horizontal"/>
-                </CollectionView.ItemsLayout>
+                    <Label 
+                        Text="Edit"
+                        TextColor="White"
+                        FontSize="14">
 
-                    <CollectionView.ItemTemplate>
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnEditTapped"/>
+                        </Label.GestureRecognizers>
+                    </Label>
+                    <Label 
+                        Text="Mode"
+                        TextColor="White"
+                        FontSize="14">
 
-                        <DataTemplate>
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnModeTapped"/>
+                        </Label.GestureRecognizers>
+                    </Label>
 
-                            <Border
-                                WidthRequest = "150"
-                                HeightRequest = "220"
-                                Stroke = "#444444"
-                                StrokeThickness = "1"
-                                BackgroundColor="#294345"
-                                StrokeShape="RoundRectangle 10"
-                                Padding = "10"
-                                Margin = "5">
+                    <Label 
+                        Text="Effects"
+                        TextColor="White"
+                        FontSize="14">
 
-                                    Normal input box
-                                    <VerticalStackLayout>
-
-                                        <Label
-                                            Text="{Binding Name}"
-                                            TextColor="White"
-                                            HorizontalOptions = "Center"/>
-
-                                        <Button 
-                                            Text="Settings"
-                                            BackgroundColor="#497c80"
-                                            />
-
-                                        <Slider
-                                            Minimum="0"
-                                            Maximum="100"
-                                            Value="50"/>
-
-                                    </VerticalStackLayout>
-
-                            </Border>
-                        </DataTemplate>
-
-                    </CollectionView.ItemTemplate> -->
-
-                    
-                <!-- then the button down here is to add new inputs -->
-                <Border
-                    WidthRequest = "150"
-                    HeightRequest = "220"
-                    Stroke = "#444444"
-                    StrokeThickness = "1"
-                    Margin = "5"
-                    BackgroundColor="#294345">
-
-                    <Button
-                        Grid.Column="1"
-                        Text="+"
-                        WidthRequest="150"
-                        HeightRequest="220"
-                        BackgroundColor="#294345"
-                        Clicked="OnAddInputClicked"/>
-                </Border>
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnEffectsTapped"/>
+                        </Label.GestureRecognizers>
+                    </Label>
 
                 </HorizontalStackLayout>
-
-
+                    
                 
+            </Grid>
+
+            <!-- This grid is holding all of the buttons above waveform, record play , stop, pause -->
+            <Grid
+                Grid.Row="1"
+                HeightRequest="45"
+                BackgroundColor="#2D2D30">
+
+                <HorizontalStackLayout
+                    Spacing="20"
+                    Padding="15,0">
+
+                    <!-- Record button -->
+                    <Border
+                        WidthRequest="38"
+                        HeightRequest="30"
+                        BackgroundColor="#3A3A3A"
+                        Stroke="#444444"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 6">
+
+                        <Label
+                            Text="●"
+                            TextColor="#FF5555"
+                            FontSize="18"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center"/>
+                    </Border>
+                    
+                    <!-- Stop Button -->
+                    <Border
+                        WidthRequest="38"
+                        HeightRequest="30"
+                        BackgroundColor="#3A3A3A"
+                        Stroke="#444444"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 6">
+
+                        <Label
+                            Text="■"
+                            TextColor="White"
+                            FontSize="14"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center"/>
+                    </Border>
+
+                    <!-- Play Button -->
+                    <Border
+                        WidthRequest="38"
+                        HeightRequest="30"
+                        BackgroundColor="#3A3A3A"
+                        Stroke="#444444"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 6">
+
+                        <Label
+                            Text="▶"
+                            TextColor="White"
+                            FontSize="14"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center"/>
+                    </Border>
+
+                    <!-- Pause Button -->
+                    <!-- Play Button -->
+                    <Border
+                        WidthRequest="38"
+                        HeightRequest="30"
+                        BackgroundColor="#3A3A3A"
+                        Stroke="#444444"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 6">
+
+                        <Label
+                            Text="Ⅱ"
+                            TextColor="White"
+                            FontSize="14"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center"/>
+                    </Border>
+
+                    <!-- Keepin track of time -->
+                    <Label
+                        Text="00:00:00"
+                        TextColor="White"
+                        FontSize="16"
+                        Margin="20,0,0,0"
+                        VerticalOptions="Center"/>
+                    
+
+                </HorizontalStackLayout>    
+                            
+            </Grid>
+
+                <!-- This grid will hold both the waveform and the input managment -->
+            <Grid Padding = "15" 
+                RowDefinitions = "250, *"
+                Grid.Row="2">
+                <!-- Waveform  -->
+                <Border Grid.Row = "0"
+                    Stroke ="#444444"
+                    StrokeThickness = "1"
+                    BackgroundColor = "#4FC3F7">
+
+                    <Label Text="Waveform goes here!"
+                        FontSize="24"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"/>
+                </Border>
+
+                <!-- Input manager -->
+                <HorizontalStackLayout
+                    x:Name="TracksLayout"
+                    Grid.Row="1"
+                    Spacing="10"
+                    Padding="10"
+                    VerticalOptions="Start">
+
+                    <!-- This just holds the plus button, and the rest will be added by clicking -->
+                    <Border
+                        WidthRequest = "150"
+                        HeightRequest = "220"
+                        Stroke = "#444444"
+                        StrokeThickness = "1"
+                        Margin = "5"
+                        BackgroundColor="#294345">
+
+                        <Button
+                            Grid.Column="1"
+                            Text="+"
+                            WidthRequest="150"
+                            HeightRequest="220"
+                            BackgroundColor="#294345"
+                            Clicked="OnAddInputClicked"/>
+                    </Border>
+
+                    </HorizontalStackLayout>
 
 
+                        
+
+
+            </Grid>
+        </Grid>
+
+        <!-- layer that goes OVER the other ones so the dropdown can work -->
+        <Border
+            x:Name="FileMenu"
+            IsVisible="False"
+            BackgroundColor="#333333"
+            WidthRequest="150"
+            HorizontalOptions="Start"
+            VerticalOptions="Start"
+            Margin="10,32,0,0">
+
+            <VerticalStackLayout>
+
+                <Label Text="New"
+                    TextColor="White"
+                    Padding="15"/>
+
+                <Label Text="Open"
+                    TextColor="White"
+                    Padding="15"/>
+
+                <Label Text="Save"
+                    TextColor="White"
+                    Padding="15"/>
+
+                <Label Text="Save As"
+                    TextColor="White"
+                    Padding="15"/>
+            </VerticalStackLayout>
+        </Border>
+
+        <Border
+            x:Name="EditMenu"
+            IsVisible="False"
+            BackgroundColor="#333333"
+            WidthRequest="150"
+            HorizontalOptions="Start"
+            VerticalOptions="Start"
+            Margin="50,32,0,0">
+
+            <VerticalStackLayout>
+
+                <Label Text="Undo"
+                    TextColor="White"
+                    Padding="15"/>
+
+                <Label Text="Redo"
+                    TextColor="White"
+                    Padding="15"/>
+
+            </VerticalStackLayout>
+        </Border>
+
+        <Border
+            x:Name="ModeMenu"
+            IsVisible="False"
+            BackgroundColor="#333333"
+            WidthRequest="150"
+            HorizontalOptions="Start"
+            VerticalOptions="Start"
+            Margin="100,32,0,0">
+
+            <VerticalStackLayout>
+
+                <Label Text="Standard"
+                    TextColor="White"
+                    Padding="15"/>
+
+                <Label Text="Looping"
+                    TextColor="White"
+                    Padding="15"/>
+            </VerticalStackLayout>
+        </Border>
+
+        <Border
+            x:Name="EffectsMenu"
+            IsVisible="False"
+            BackgroundColor="#333333"
+            WidthRequest="150"
+            HorizontalOptions="Start"
+            VerticalOptions="Start"
+            Margin="150,32,0,0">
+
+            <VerticalStackLayout>
+
+                <Label Text="Add Effect"
+                    TextColor="White"
+                    Padding="15"/>
+
+            </VerticalStackLayout>
+        </Border>
     </Grid>
-
 
 
 </ContentPage>

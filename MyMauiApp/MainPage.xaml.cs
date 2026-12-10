@@ -10,6 +10,26 @@ public partial class MainPage : ContentPage
 		InitializeComponent();
 	}
 
+    private void OnFileTapped(object? sender, EventArgs e)
+    {
+        FileMenu.IsVisible = !FileMenu.IsVisible;
+    }
+
+    private void OnEditTapped(object? sender, EventArgs e)
+    {
+        EditMenu.IsVisible = !EditMenu.IsVisible;
+    }
+
+    private void OnModeTapped(object? sender, EventArgs e)
+    {
+        ModeMenu.IsVisible = !ModeMenu.IsVisible;
+    }
+
+    private void OnEffectsTapped(object? sender, EventArgs e)
+    {
+        EffectsMenu.IsVisible = !EffectsMenu.IsVisible;
+    }
+
 	private void OnAddInputClicked(object? sender, EventArgs e)
 	{
 		var card = CreateTrackCard($"Input {TracksLayout.Children.Count}");
