@@ -2,6 +2,7 @@
 <ContentPage 
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:MyMauiApp"
     x:Class="MyMauiApp.MainPage"
     BackgroundColor="#1c1c1c">
 
@@ -85,6 +86,10 @@
                         StrokeThickness="1"
                         StrokeShape="RoundRectangle 6">
 
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnRecordClicked"/>
+                        </Border.GestureRecognizers>
+
                         <Label
                             Text="●"
                             TextColor="#FF5555"
@@ -157,9 +162,9 @@
                             HorizontalOptions="Center"
                             VerticalOptions="Center"/>
                     </Border>
-
                     <!-- Keepin track of time -->
                     <Label
+                        x:Name="TimeLabel"
                         Text="00:00:00"
                         TextColor="White"
                         FontSize="16"
@@ -181,10 +186,10 @@
                     StrokeThickness = "1"
                     BackgroundColor = "#4FC3F7">
 
-                    <Label Text="Waveform goes here!"
-                        FontSize="24"
-                        HorizontalOptions="Center"
-                        VerticalOptions="Center"/>
+                    <local:WaveformView
+                        x:Name="MainWaveform"
+                        HeightRequest="250"
+                        HorizontalOptions="Fill"/>
                 </Border>
 
                 <!-- Input manager -->
@@ -236,7 +241,13 @@
 
                 <Label Text="New"
                     TextColor="White"
-                    Padding="15"/>
+                    Padding="15">
+
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnNewTapped"/>
+                    </Label.GestureRecognizers>
+
+                </Label>
 
                 <Label Text="Open"
                     TextColor="White"
@@ -248,13 +259,45 @@
 
                 </Label>
 
-                <Label Text="Save"
+                <Label Text="Import Audio"
                     TextColor="White"
-                    Padding="15"/>
+                    Padding="15">
+
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnImportTapped"/>
+                    </Label.GestureRecognizers>
+
+                </Label>
+
+               <Label Text="Save"
+                    TextColor="White"
+                    Padding="15">
+
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnSaveTapped"/>
+                    </Label.GestureRecognizers>
+
+                </Label>
 
                 <Label Text="Save As"
                     TextColor="White"
-                    Padding="15"/>
+                    Padding="15">
+
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnSaveAsTapped"/>
+                    </Label.GestureRecognizers>
+
+                </Label>
+
+                <Label Text="Export"
+                    TextColor="White"
+                    Padding="15">
+
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnExportTapped"/>
+                    </Label.GestureRecognizers>
+
+                </Label>
             </VerticalStackLayout>
         </Border>
 
@@ -315,6 +358,44 @@
                 <Label Text="Add Effect"
                     TextColor="White"
                     Padding="15"/>
+
+            </VerticalStackLayout>
+        </Border>
+
+        <Border
+            x:Name="SettingsPanel"
+            IsVisible="false"
+            WidthRequest="300"
+            BackgroundColor="#252525"
+            HorizontalOptions="End"
+            VerticalOptions="Fill">
+
+            <VerticalStackLayout Padding="20">
+
+            <Label
+                Text="Track Settings"
+                FontSize="24"/>
+
+                <Label
+                    Text="Track Name"/>
+
+                <Entry
+                    x:Name="TrackNameEntry"
+                    Placeholder="Enter Track Name:?"/>
+
+                <Picker
+                    x:Name = "InputPicker"
+                    Title= "Select Input"/>
+
+                <Button
+                    Text="Save"
+                    Clicked="SaveSettings"
+                    BackgroundColor="#497c80"/>
+
+                <Button
+                    Text="Close"
+                    Clicked="CloseSettings"
+                    BackgroundColor="#497c80"/>
 
             </VerticalStackLayout>
         </Border>
