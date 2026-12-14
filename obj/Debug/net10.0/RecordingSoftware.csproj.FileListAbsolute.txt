@@ -21,3 +21,12 @@ C:\Users\Wolfy\OneDrive\Documents\GitHub\ratFeeder\RecordingSoftware\obj\Debug\n
 C:\Users\Wolfy\OneDrive\Documents\GitHub\ratFeeder\RecordingSoftware\obj\Debug\net10.0\RecordingSoftware.pdb
 C:\Users\Wolfy\OneDrive\Documents\GitHub\ratFeeder\RecordingSoftware\obj\Debug\net10.0\RecordingSoftware.genruntimeconfig.cache
 C:\Users\Wolfy\OneDrive\Documents\GitHub\ratFeeder\RecordingSoftware\obj\Debug\net10.0\ref\RecordingSoftware.dll
+C:\Users\ovanb\OneDrive\Documents\GitHub\RecordingSoftware\obj\Debug\net10.0\RecordingSoftware.csproj.AssemblyReference.cache
+C:\Users\ovanb\OneDrive\Documents\GitHub\RecordingSoftware\obj\Debug\net10.0\RecordingSoftware.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ovanb\OneDrive\Documents\GitHub\RecordingSoftware\obj\Debug\net10.0\RecordingSoftware.AssemblyInfoInputs.cache
+C:\Users\ovanb\OneDrive\Documents\GitHub\RecordingSoftware\obj\Debug\net10.0\RecordingSoftware.AssemblyInfo.cs
+C:\Users\ovanb\OneDrive\Documents\GitHub\RecordingSoftware\obj\Debug\net10.0\RecordingSoftware.csproj.CoreCompileInputs.cache
+C:\Users\ovanb\OneDrive\Documents\GitHub\RecordingSoftware\obj\Debug\net10.0\RecordingSoftware.sourcelink.json
+C:\Users\ovanb\OneDrive\Documents\GitHub\RecordingSoftware\obj\Debug\net10.0\RecordingSoftware.dll
+C:\Users\ovanb\OneDrive\Documents\GitHub\RecordingSoftware\obj\Debug\net10.0\refint\RecordingSoftware.dll
+C:\Users\ovanb\OneDrive\Documents\GitHub\RecordingSoftware\obj\Debug\net10.0\RecordingSoftware.pdb
