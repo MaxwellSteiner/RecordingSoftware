@@ -225,12 +225,7 @@ public partial class MainPage : ContentPage
             "export.wav"
         );
 
-        await DisplayAlert("Export", "Starting export...", "OK");
-
         audioPlayer.Export(tracklerManager.Tracks, path);
-
-        await DisplayAlert("Export", "Finished export!", "OK");
-
 
          await DisplayAlert(
             "Export Complete",
@@ -238,12 +233,6 @@ public partial class MainPage : ContentPage
             "OK"
         );
     }
-
-
-
-
-
-
 
     private void OnEditTapped(object? sender, EventArgs e)
     {
