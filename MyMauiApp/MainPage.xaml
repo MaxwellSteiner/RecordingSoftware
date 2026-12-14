@@ -102,6 +102,10 @@
                         StrokeThickness="1"
                         StrokeShape="RoundRectangle 6">
 
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnStopClicked"/>
+                        </Border.GestureRecognizers>
+
                         <Label
                             Text="■"
                             TextColor="White"
@@ -118,6 +122,11 @@
                         Stroke="#444444"
                         StrokeThickness="1"
                         StrokeShape="RoundRectangle 6">
+
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnPlayClicked"/>
+                        </Border.GestureRecognizers>
+
 
                         <Label
                             Text="▶"
@@ -136,6 +145,10 @@
                         Stroke="#444444"
                         StrokeThickness="1"
                         StrokeShape="RoundRectangle 6">
+
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnPauseClicked"/>
+                        </Border.GestureRecognizers>
 
                         <Label
                             Text="Ⅱ"
@@ -227,7 +240,13 @@
 
                 <Label Text="Open"
                     TextColor="White"
-                    Padding="15"/>
+                    Padding="15">
+
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnOpenTapped"/>
+                    </Label.GestureRecognizers>
+
+                </Label>
 
                 <Label Text="Save"
                     TextColor="White"
